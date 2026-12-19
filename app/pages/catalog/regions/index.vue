@@ -38,6 +38,6 @@ const byId = Object.fromEntries(regions.map(region => [region.id, region]))
 
 const columns = [
     [byId.europe, byId.africa, byId.australia],
-    [byId.asia, byId['south-america']],
+    [byId.asia, byId['south-america'], byId['north-america']],
 ]
 </script>

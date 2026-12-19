@@ -6,6 +6,12 @@ export default defineNuxtConfig({
   css: ['~/assets/style/main.scss'],
   ssr: false,
 
+  runtimeConfig: {
+    public: {
+      backendUrl: '',
+    },
+  },
+
   // Vite 6+ rejects unknown Host headers (DNS-rebinding protection).
   // ngrok free tunnels get a new *.ngrok-free.dev name each time.
   vite: {

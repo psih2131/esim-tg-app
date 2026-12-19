@@ -4,6 +4,7 @@
         <ClientOnly>
             <slot />
             <Menu />
+            <Preloader />
         </ClientOnly>
 
     </div>
@@ -11,4 +12,5 @@
 
 <script setup>
 import Menu from '~/component/menu.vue'
+import Preloader from '~/component/preloader.vue'
 </script>

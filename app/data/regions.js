@@ -3,13 +3,14 @@ import asia from '~/assets/image/regions/asia.webp'
 import africa from '~/assets/image/regions/afrika.jpg'
 import southAmerica from '~/assets/image/regions/sous-amerika.jpg'
 import australia from '~/assets/image/regions/australia.jpg'
+import northAmerica from '~/assets/image/regions/north-america.jpg'
 
 export const regions = [
     {
         id: 'europe',
         image: europe,
         name: 'Европа',
-        count: '24 страны',
+        count: '50 стран',
         to: '/catalog/regions/europe',
         tall: true,
     },
@@ -17,15 +18,15 @@ export const regions = [
         id: 'africa',
         image: africa,
         name: 'Африка',
-        count: '18 стран',
+        count: '47 стран',
         to: '/catalog/regions/africa',
         tall: false,
     },
     {
         id: 'australia',
         image: australia,
-        name: 'Австралия',
-        count: '6 стран',
+        name: 'Австралия и Океания',
+        count: '11 стран',
         to: '/catalog/regions/australia',
         tall: false,
     },
@@ -33,7 +34,7 @@ export const regions = [
         id: 'asia',
         image: asia,
         name: 'Азия',
-        count: '48 стран',
+        count: '41 страна',
         to: '/catalog/regions/asia',
         tall: false,
     },
@@ -41,8 +42,16 @@ export const regions = [
         id: 'south-america',
         image: southAmerica,
         name: 'Южная Америка',
-        count: '12 стран',
+        count: '13 стран',
         to: '/catalog/regions/south-america',
         tall: true,
+    },
+    {
+        id: 'north-america',
+        image: northAmerica,
+        name: 'Северная Америка',
+        count: '36 стран',
+        to: '/catalog/regions/north-america',
+        tall: false,
     },
 ]

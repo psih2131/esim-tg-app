@@ -1,6 +1,6 @@
 <template>
   <ExpandedViewport />
-  <FullscreenViewport v-if="isMobile" />
+  <!-- <FullscreenViewport v-if="isMobile" /> -->
   <NuxtLayout>
       <NuxtPage />
   </NuxtLayout>
