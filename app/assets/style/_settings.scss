@@ -27,6 +27,14 @@
 		font-weight: 800;
 		line-height: 1.15;
 	}
+
+	&__name {
+		color: $black1;
+		font-family: $titleFont;
+		font-size: 18px;
+		font-weight: 700;
+		line-height: 1.2;
+	}
 }
 
 .settings-row {

@@ -2,7 +2,8 @@
     <div class="settings-page">
         <div class="settings-id">
             <span class="settings-id__label">ID</span>
-            <span class="settings-id__value">102458</span>
+            <span class="settings-id__value">{{ user?.id || '—' }}</span>
+            <span v-if="userName" class="settings-id__name">{{ userName }}</span>
         </div>
 
         <div class="settings-row">
@@ -45,3 +46,34 @@
         </div>
     </div>
 </template>
+
+<script setup>
+const backendUrl = useRuntimeConfig().public.backendUrl
+const user = ref(null)
+const initData = ref('')
+
+const { data: authData, execute: signIn } = useFetch(`${backendUrl}/api/v1/auth/signin`, {
+    method: 'POST',
+    body: computed(() => ({ initData: initData.value })),
+    immediate: false,
+    watch: false,
+})
+
+const userName = computed(() => {
+    if (!user.value) return ''
+    return [user.value.first_name, user.value.last_name].filter(Boolean).join(' ')
+})
+
+onMounted(async () => {
+    initData.value = window.Telegram?.WebApp?.initData || ''
+    if (!initData.value) return
+
+    await signIn()
+
+    if (!authData.value?.success) return
+
+    user.value = authData.value.data.user
+    localStorage.setItem('accessToken', authData.value.data.accessToken)
+    localStorage.setItem('refreshToken', authData.value.data.refreshToken)
+})
+</script>
